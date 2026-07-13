@@ -4,6 +4,7 @@ package firebasepkg
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 
 	firebase "firebase.google.com/go/v4"
@@ -20,11 +21,36 @@ type Clients struct {
 	Firestore *firestore.Client
 }
 
+// serviceAccountJSON reconstructs the JSON shape of a Firebase service
+// account key from individually-set env vars, so deployment only needs one
+// .env file instead of a separate key file to transfer to each server.
+func serviceAccountJSON(sa config.FirebaseServiceAccount) ([]byte, error) {
+	return json.Marshal(map[string]string{
+		"type":                        sa.Type,
+		"project_id":                  sa.ProjectID,
+		"private_key_id":              sa.PrivateKeyID,
+		"private_key":                 sa.PrivateKey,
+		"client_email":                sa.ClientEmail,
+		"client_id":                   sa.ClientID,
+		"auth_uri":                    sa.AuthURI,
+		"token_uri":                   sa.TokenURI,
+		"auth_provider_x509_cert_url": sa.AuthProviderX509CertURL,
+		"client_x509_cert_url":        sa.ClientX509CertURL,
+		"universe_domain":             sa.UniverseDomain,
+	})
+}
+
 // New initializes the Firebase app and returns its Auth and Firestore clients.
 func New(ctx context.Context, cfg config.Config) (*Clients, error) {
 	opts := []option.ClientOption{}
-	if cfg.GoogleApplicationCreds != "" {
-		opts = append(opts, option.WithCredentialsFile(cfg.GoogleApplicationCreds))
+	// If no private key was configured, fall back to Application Default
+	// Credentials — e.g. a Cloud Run/GCE service's attached service account.
+	if cfg.FirebaseServiceAccount.PrivateKey != "" {
+		saJSON, err := serviceAccountJSON(cfg.FirebaseServiceAccount)
+		if err != nil {
+			return nil, fmt.Errorf("marshal firebase service account: %w", err)
+		}
+		opts = append(opts, option.WithCredentialsJSON(saJSON))
 	}
 
 	app, err := firebase.NewApp(ctx, &firebase.Config{ProjectID: cfg.FirebaseProjectID}, opts...)

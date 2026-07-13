@@ -1,0 +1,11 @@
+# Never send secrets into the Docker build context.
+.env
+secrets/
+
+# Not needed in the image / not part of the build.
+*.log
+docs/
+README.md
+main
+.git/
+.gitignore
