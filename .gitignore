@@ -1,0 +1,9 @@
+.env
+secrets/
+*.json.Zone.Identifier
+
+# Go
+/bin/
+*.exe
+*.test
+*.out

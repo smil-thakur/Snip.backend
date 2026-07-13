@@ -1,0 +1,67 @@
+[debug] [2026-07-13T05:38:18.161Z] ----------------------------------------------------------------------
+[debug] [2026-07-13T05:38:18.162Z] Command:       /home/link/.nvm/versions/node/v20.20.0/bin/node /mnt/c/nvm4w/nodejs/node_modules/firebase-tools/lib/bin/firebase.js deploy --only firestore:indexes --project snips-373a0 --debug
+[debug] [2026-07-13T05:38:18.163Z] CLI Version:   15.22.3
+[debug] [2026-07-13T05:38:18.163Z] Platform:      linux
+[debug] [2026-07-13T05:38:18.163Z] Node Version:  v20.20.0
+[debug] [2026-07-13T05:38:18.163Z] Detected Agent: claude-code_2-1-207_agent
+[debug] [2026-07-13T05:38:18.163Z] Time:          Mon Jul 13 2026 05:38:18 GMT+0000 (Coordinated Universal Time)
+[debug] [2026-07-13T05:38:18.163Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-07-13T05:38:18.164Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-07-13T05:39:00.736Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-07-13T05:39:00.967Z] Running auto auth
+[debug] [2026-07-13T05:39:00.967Z] [iam] checking project snips-373a0 for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-07-13T05:39:00.968Z] No OAuth tokens found
+[debug] [2026-07-13T05:39:00.968Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/snips-373a0:testIamPermissions [none]
+[debug] [2026-07-13T05:39:00.968Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/snips-373a0:testIamPermissions  x-goog-user-project=snips-373a0
+[debug] [2026-07-13T05:39:00.968Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/snips-373a0:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-07-13T05:39:01.333Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-07-13T05:39:01.334Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2026-07-13T05:39:02.446Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/snips-373a0:testIamPermissions 200
+[debug] [2026-07-13T05:39:02.446Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/snips-373a0:testIamPermissions {"permissions":["datastore.indexes.list","firebase.projects.get"]}
+[debug] [2026-07-13T05:39:02.446Z] [iam] error while checking permissions, command may fail: Authorization failed. This account is missing the following required permissions on project snips-373a0:
+
+  datastore.indexes.create
+  datastore.indexes.delete
+  datastore.indexes.update
+[info] 
+[info] === Deploying to 'snips-373a0'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-07-13T05:39:02.447Z] No OAuth tokens found
+[debug] [2026-07-13T05:39:02.447Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/snips-373a0/services/firestore.googleapis.com [none]
+[debug] [2026-07-13T05:39:02.447Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/snips-373a0/services/firestore.googleapis.com  x-goog-user-project=snips-373a0
+[debug] [2026-07-13T05:39:04.748Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/snips-373a0/services/firestore.googleapis.com 403
+[debug] [2026-07-13T05:39:04.749Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/snips-373a0/services/firestore.googleapis.com [omitted]
+[error] 
+[error] Error: Request to https://serviceusage.googleapis.com/v1/projects/snips-373a0/services/firestore.googleapis.com had HTTP Error: 403, Permission denied to get service [firestore.googleapis.com]
+Help Token: AfYMUri9UvspkP79UueveckAsllhyQZnmP2_8zpOdIIVgNjeOQ7HPy2zww0HVcUNPd9pn1I2PYWKNiWLdsfi9OgIuwQ5ozpgRoTzZQ3FAL466znc
+[debug] [2026-07-13T05:39:04.752Z] Error Context: {
+  "body": {
+    "error": {
+      "code": 403,
+      "message": "Permission denied to get service [firestore.googleapis.com]\nHelp Token: AfYMUri9UvspkP79UueveckAsllhyQZnmP2_8zpOdIIVgNjeOQ7HPy2zww0HVcUNPd9pn1I2PYWKNiWLdsfi9OgIuwQ5ozpgRoTzZQ3FAL466znc",
+      "status": "PERMISSION_DENIED",
+      "details": [
+        {
+          "@type": "type.googleapis.com/google.rpc.PreconditionFailure",
+          "violations": [
+            {
+              "type": "googleapis.com",
+              "subject": "110002"
+            }
+          ]
+        },
+        {
+          "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+          "reason": "AUTH_PERMISSION_DENIED",
+          "domain": "serviceusage.googleapis.com"
+        }
+      ]
+    }
+  },
+  "response": {
+    "statusCode": 403
+  }
+}
