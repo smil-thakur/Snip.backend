@@ -63,7 +63,9 @@ func (s *Snip) normalize() {
 type CreateSnipRequest struct {
 	ContentDelta json.RawMessage `json:"contentDelta" binding:"required,max=20000"`
 	ContentHTML  string          `json:"contentHtml" binding:"required,max=20000"`
-	ContentText  string          `json:"contentText" binding:"required,max=1000"`
+	// Not "required": a snip may carry only an image/video attachment with
+	// no text, in which case contentText is legitimately empty.
+	ContentText  string          `json:"contentText" binding:"max=1000"`
 	Tags         []string        `json:"tags" binding:"max=3,dive,max=30"`
 }
 
@@ -72,7 +74,9 @@ type CreateSnipRequest struct {
 type UpdateSnipRequest struct {
 	ContentDelta json.RawMessage `json:"contentDelta" binding:"required,max=20000"`
 	ContentHTML  string          `json:"contentHtml" binding:"required,max=20000"`
-	ContentText  string          `json:"contentText" binding:"required,max=1000"`
+	// Not "required": a snip may carry only an image/video attachment with
+	// no text, in which case contentText is legitimately empty.
+	ContentText  string          `json:"contentText" binding:"max=1000"`
 	Tags         []string        `json:"tags" binding:"max=3,dive,max=30"`
 }
 

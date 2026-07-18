@@ -10,19 +10,28 @@ import (
 
 // Service contains snip business logic on top of the Repository.
 type Service struct {
-	repo  *Repository
-	users *user.Service
-	db    *firestore.Client
+	repo          *Repository
+	users         *user.Service
+	db            *firestore.Client
+	storageBucket string
 }
 
 // NewService builds a Service backed by repo and the user service (for
-// denormalizing author info onto each snip).
-func NewService(repo *Repository, users *user.Service, db *firestore.Client) *Service {
-	return &Service{repo: repo, users: users, db: db}
+// denormalizing author info onto each snip). storageBucket is the Firebase
+// Storage bucket embedded media must be hosted on (see media.go).
+func NewService(repo *Repository, users *user.Service, db *firestore.Client, storageBucket string) *Service {
+	return &Service{repo: repo, users: users, db: db, storageBucket: storageBucket}
 }
 
 // Create publishes a new snip authored by uid.
 func (s *Service) Create(ctx context.Context, uid string, req CreateSnipRequest) (*Snip, error) {
+	if err := validateNotEmpty(req.ContentText, req.ContentHTML); err != nil {
+		return nil, err
+	}
+	if err := validateMediaSrcs(req.ContentHTML, s.storageBucket); err != nil {
+		return nil, err
+	}
+
 	author, err := s.users.Profile(ctx, uid)
 	if err != nil {
 		return nil, err
@@ -54,6 +63,12 @@ func (s *Service) Create(ctx context.Context, uid string, req CreateSnipRequest)
 
 // Update overwrites an existing snip's content/tags, provided uid authored it.
 func (s *Service) Update(ctx context.Context, id, uid string, req UpdateSnipRequest) (*Snip, error) {
+	if err := validateNotEmpty(req.ContentText, req.ContentHTML); err != nil {
+		return nil, err
+	}
+	if err := validateMediaSrcs(req.ContentHTML, s.storageBucket); err != nil {
+		return nil, err
+	}
 	return s.repo.Update(ctx, id, uid, req.ContentDelta, req.ContentHTML, req.ContentText, normalizeTags(req.Tags))
 }
 

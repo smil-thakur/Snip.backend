@@ -82,6 +82,10 @@ func (h *Handler) create(c *gin.Context) {
 	}
 
 	s, err := h.svc.Create(c.Request.Context(), middleware.UID(c), req)
+	if errors.Is(err, ErrInvalidMedia) || errors.Is(err, ErrEmptyContent) {
+		httputil.Error(c, http.StatusBadRequest, err.Error())
+		return
+	}
 	if err != nil {
 		httputil.Error(c, http.StatusInternalServerError, err.Error())
 		return
@@ -117,6 +121,10 @@ func (h *Handler) update(c *gin.Context) {
 	}
 	if errors.Is(err, ErrForbidden) {
 		httputil.Error(c, http.StatusForbidden, "not the author of this snip")
+		return
+	}
+	if errors.Is(err, ErrInvalidMedia) || errors.Is(err, ErrEmptyContent) {
+		httputil.Error(c, http.StatusBadRequest, err.Error())
 		return
 	}
 	if err != nil {

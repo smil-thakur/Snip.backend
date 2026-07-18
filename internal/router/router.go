@@ -25,7 +25,7 @@ func New(cfg config.Config, clients *firebasepkg.Clients) *gin.Engine {
 	userSvc := user.NewService(userRepo)
 
 	postRepo := post.NewRepository(clients.Firestore)
-	postSvc := post.NewService(postRepo, userSvc, clients.Firestore)
+	postSvc := post.NewService(postRepo, userSvc, clients.Firestore, cfg.FirebaseStorageBucket)
 
 	likeRepo := like.NewRepository(clients.Firestore, postRepo)
 	likeSvc := like.NewService(likeRepo)

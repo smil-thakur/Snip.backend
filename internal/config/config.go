@@ -33,6 +33,7 @@ type FirebaseServiceAccount struct {
 type Config struct {
 	Port                   string
 	FirebaseProjectID      string
+	FirebaseStorageBucket  string
 	FirebaseServiceAccount FirebaseServiceAccount
 	AllowedOrigins         []string
 }
@@ -54,9 +55,15 @@ func Load() Config {
 
 	projectID := os.Getenv("FIREBASE_PROJECT_ID")
 
+	storageBucket := os.Getenv("FIREBASE_STORAGE_BUCKET")
+	if storageBucket == "" {
+		storageBucket = projectID + ".firebasestorage.app"
+	}
+
 	return Config{
 		Port:                   port,
 		FirebaseProjectID:      projectID,
+		FirebaseStorageBucket:  storageBucket,
 		AllowedOrigins:         splitAndTrim(origins),
 		FirebaseServiceAccount: FirebaseServiceAccount{
 			Type:                    "service_account",
